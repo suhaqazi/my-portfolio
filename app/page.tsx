@@ -1,15 +1,19 @@
+import { Navbar } from "@/app/components/Navbar";
 import { Hero } from "@/app/components/Hero";
-import { Timeline } from "@/app/components/Timeline";
-import { Skills } from "@/app/components/Skills";
+import { Projects } from "@/app/components/Projects";
+import { About } from "@/app/components/About";
+import { Experience } from "@/app/components/Experience";
 import { Contact } from "@/app/components/Contact";
 import { Footer } from "@/app/components/Footer";
 
 export default function Home() {
   return (
     <main>
+      <Navbar />
       <Hero />
-      <Timeline />
-      <Skills />
+      <Projects />
+      <Experience />
+      <About />
       <Contact />
       <Footer />
     </main>
