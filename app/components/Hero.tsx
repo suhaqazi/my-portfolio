@@ -77,7 +77,7 @@ export function Hero() {
           aria-hidden="true"
         />
         <img
-          src="/images/profile.jpeg"
+          src="/images/profile1.jpeg"
           alt="Suha Qazi"
           className="h-[320px] w-full object-cover md:h-[340px]"
         />
