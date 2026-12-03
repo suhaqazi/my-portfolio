@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+const inputClass =
+  "w-full rounded-xl border-[1.5px] border-navy/30 bg-cream px-4 py-2.5 text-navy placeholder-navy-soft/60 transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-coral/40";
+
 export function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -48,123 +51,118 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-[#2B124C]">
-      <div className="max-w-4xl mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-[#DFB6B2]">
-          Get In Touch
+    <section
+      id="contact"
+      className="mx-auto max-w-6xl px-6 pb-16 pt-24 md:px-8 md:pt-28"
+    >
+      <div className="mb-12 text-center">
+        <p className="section-label">05 / contact</p>
+        <h2 className="mb-5 font-display text-[40px] font-bold leading-none tracking-tight md:text-6xl lg:text-[80px]">
+          Let&apos;s build something <span className="text-coral">useful.</span>
         </h2>
-        <p className="text-[#FBE4D8]/60 text-center mb-12">
-          Looking for internship opportunities. Reach out!
+        <p className="text-lg text-navy-soft">
+          Hiring for 2027, or just want to talk about a project? My inbox is
+          open.
         </p>
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Left side - Contact info */}
-          <div className="p-6 rounded-xl bg-[#522B5B] border border-[#854F6C]">
-            <h3 className="text-xl font-semibold mb-4 text-[#DFB6B2]">
-              Contact Info
-            </h3>
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm text-[#FBE4D8]/60">Email</p>
-                <a
-                  href="mailto:suha.m.qazi@gmail.com"
-                  className="text-[#DFB6B2] hover:text-[#FBE4D8] transition"
-                >
-                  suha.m.qazi@gmail.com
-                </a>
-              </div>
-              <div>
-                <p className="text-sm text-[#FBE4D8]/60">GitHub</p>
-                <a
-                  href="https://github.com/suhaqazi"
-                  target="_blank"
-                  className="text-[#DFB6B2] hover:text-[#FBE4D8] transition"
-                >
-                  github.com/suhaqazi
-                </a>
-              </div>
-              <div>
-                <p className="text-sm text-[#FBE4D8]/60">LinkedIn</p>
-                <a
-                  href="https://linkedin.com/in/suha-qazi"
-                  target="_blank"
-                  className="text-[#DFB6B2] hover:text-[#FBE4D8] transition"
-                >
-                  linkedin.com/in/suha-qazi
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right side - Contact form */}
-          <form
-            onSubmit={handleSubmit}
-            className="p-6 rounded-xl bg-[#522B5B] border border-[#854F6C] space-y-4"
+      <div className="grid gap-8 md:grid-cols-2">
+        <div className="flex flex-col justify-center gap-3 rounded-3xl bg-navy p-8 text-cream">
+          <p className="mb-2 font-hand text-2xl text-butter">find me here →</p>
+          <a
+            href="mailto:suha.m.qazi@gmail.com"
+            className="text-lg font-semibold hover:text-butter"
           >
-            <div>
-              <label className="block text-sm font-medium mb-1 text-[#FBE4D8]/80">
-                Name
-              </label>
-              <input
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-                className="w-full px-4 py-2 rounded-lg bg-[#190019]/50 border border-[#854F6C] focus:border-[#DFB6B2] focus:ring-1 focus:ring-[#DFB6B2] text-[#FBE4D8] placeholder-[#FBE4D8]/40 transition"
-                placeholder="Your name"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1 text-[#FBE4D8]/80">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                className="w-full px-4 py-2 rounded-lg bg-[#190019]/50 border border-[#854F6C] focus:border-[#DFB6B2] focus:ring-1 focus:ring-[#DFB6B2] text-[#FBE4D8] placeholder-[#FBE4D8]/40 transition"
-                placeholder="your@email.com"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1 text-[#FBE4D8]/80">
-                Message
-              </label>
-              <textarea
-                rows={4}
-                required
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-                className="w-full px-4 py-2 rounded-lg bg-[#190019]/50 border border-[#854F6C] focus:border-[#DFB6B2] focus:ring-1 focus:ring-[#DFB6B2] text-[#FBE4D8] placeholder-[#FBE4D8]/40 transition"
-                placeholder="Your message here..."
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="w-full px-4 py-2 rounded-lg bg-[#DFB6B2] text-[#190019] font-medium hover:bg-[#854F6C] hover:text-[#FBE4D8] disabled:opacity-50 transition"
-            >
-              {status === "sending" ? "Sending..." : "Send Message"}
-            </button>
-            {status === "success" && (
-              <p className="text-green-400 text-sm text-center">
-                ✓ Message sent! I'll reply soon.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="text-red-400 text-sm text-center">
-                ✗ Failed to send. Try emailing directly.
-              </p>
-            )}
-          </form>
+            suha.m.qazi@gmail.com
+          </a>
+          <a
+            href="https://github.com/suhaqazi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-butter"
+          >
+            github.com/suhaqazi ↗
+          </a>
+          <a
+            href="https://linkedin.com/in/suha-qazi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-butter"
+          >
+            linkedin.com/in/suha-qazi ↗
+          </a>
         </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 rounded-3xl border-[1.5px] border-navy bg-white p-8"
+        >
+          <div>
+            <label htmlFor="name" className="mb-1 block text-sm font-medium">
+              Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
+              className={inputClass}
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="mb-1 block text-sm font-medium">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
+              className={inputClass}
+              placeholder="you@company.com"
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-1 block text-sm font-medium">
+              Message
+            </label>
+            <textarea
+              id="message"
+              rows={4}
+              required
+              value={formData.message}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
+              className={inputClass}
+              placeholder="Hi Suha, I saw your work on..."
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="w-full rounded-full bg-coral px-4 py-3 font-semibold text-coral-ink transition hover:bg-coral-dark hover:text-white disabled:opacity-50"
+          >
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+          {status === "success" && (
+            <p className="text-center text-sm text-[#1F7A5A]">
+              Message sent. I&apos;ll reply soon.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-center text-sm text-coral-dark">
+              That didn&apos;t send. Try emailing me directly.
+            </p>
+          )}
+        </form>
       </div>
     </section>
   );
